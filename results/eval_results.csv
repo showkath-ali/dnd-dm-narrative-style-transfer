@@ -1,0 +1,4 @@
+Model,Perplexity,ROUGE-L
+M0 — Base Llama,57.93,0.1207
+M1 — SFT,4.19,0.1667
+M2 — SFT + DPO,4.19,0.1712

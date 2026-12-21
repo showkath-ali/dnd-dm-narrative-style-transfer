@@ -1,0 +1,38 @@
+# ============================================================
+# D&D DM - Narrative Style Transfer — Dependencies
+# ============================================================
+# Course: Applied Deep Learning
+# Goal:   Fine-tune Llama 3.1 8B to speak as a Dungeon Master
+# ============================================================
+
+# ── Phase 1: Data Extraction (run locally) ───────────────────
+pymupdf>=1.24.0          # PDF parsing for 5e SRD  (import as fitz)
+google-genai>=0.3.0      # Gemini Flash classifier (Stage C, optional)
+                         # pip install google-genai
+                         # NOTE: use 'google-genai', NOT 'google-generativeai' (deprecated)
+
+# ── Phase 2 & 3: Training (install inside Colab) ─────────────
+# Run this cell in Colab before training:
+#
+#   !pip install -q "unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git"
+#   !pip install -q --no-deps trl peft accelerate bitsandbytes
+#   !pip install -q datasets
+#
+# Pinned versions used during development:
+#   unsloth      (latest from GitHub)
+#   trl          >= 0.8.0
+#   peft         >= 0.10.0
+#   accelerate   >= 0.27.0
+#   bitsandbytes >= 0.43.0
+#   datasets     >= 2.18.0
+#   transformers >= 4.40.0
+#   torch        >= 2.2.0   (Colab pre-installed)
+
+# ── Phase 4: Evaluation (run inside Colab) ───────────────────
+rouge-score>=0.1.2       # ROUGE-L scoring
+matplotlib>=3.7.0        # Training loss + eval charts
+pandas>=2.0.0            # Results table
+numpy>=1.24.0            # Perplexity calculation
+
+# ── HuggingFace (pushing adapters to Hub) ────────────────────
+huggingface-hub>=0.22.0  # login + push_to_hub

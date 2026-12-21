@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Node
+node_modules/
+package-lock.json
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Large source PDFs (download separately — see README)
+data/raw_pdfs/
+
+# OS
+.DS_Store
+Thumbs.db
